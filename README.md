@@ -1,0 +1,25 @@
+
+# About the file structure
+
+URL paths use the **folder names** within `/content/blog`. The filenames do not matter. For instance, `/content/blog/about/article.md` will display the article at `/about`.
+
+**Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `article.md` or `article.mdx` for clarity.
+
+Articles without post dates will be excluded from the main page blog list. This is useful for informational pages.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+# License
+
+Code is under GPL-3.0. The exception is anything under `/src/content`. This is under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).

@@ -1,0 +1,32 @@
+.header {
+    margin: 0;
+    padding: 0 1em;
+    background: var(--header-bg);
+    box-shadow: 0 2px 8px rgba(var(--black), 5%);
+    color: white;
+}
+
+.header-title {
+    font-size: 1.7em;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+        padding: 1em 0.5em;
+        color: var(--black);
+        border-bottom: 4px solid transparent;
+        text-decoration: none;
+    }
+}
+
+.internal-links {
+    a {
+        font-weight: 500;
+    }
+}
