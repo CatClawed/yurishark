@@ -1,0 +1,42 @@
+---
+import { POSTS_PER_PAGE, SITE_DESCRIPTION } from "@app/consts";
+import Pagination from '@components/Pagination.astro';
+import PostCard from '@components/PostCard.astro';
+import MainLayout from '@layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths({ paginate }) {
+    const allPosts = (await getCollection('blog'))
+        .filter((p) => p.data.pubDate)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+    const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
+
+    return uniqueTags.flatMap((tag) => {
+        const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag));
+        
+        return paginate(filteredPosts, {
+            params: { tag: tag.toLowerCase().replace(/\s+/g, '-') },
+			props: { tagName: tag },
+            pageSize: POSTS_PER_PAGE,
+        });
+    });
+}
+
+const { page, tagName } = Astro.props;
+---
+
+<MainLayout title={'Archive: ' + tagName} description={SITE_DESCRIPTION}>
+	<h1>Archive: {tagName}</h1>
+	<section class="post-card">
+		<ul>
+			{page.data.map((post) => <PostCard post={post} />)}
+		</ul>
+	</section>
+	<Pagination
+		prevUrl={page.url.prev}
+		nextUrl={page.url.next}
+		current={page.currentPage}
+		last={page.lastPage}
+	/>
+</MainLayout>

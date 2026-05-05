@@ -19,14 +19,14 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<MainLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<MainLayout title={SITE_TITLE + ' Page ' + page.currentPage} description={SITE_DESCRIPTION}>
 	<section class="post-card">
 		<ul>
 			{page.data.map((post) => <PostCard post={post} />)}
 		</ul>
 	</section>
 	<Pagination
-		prevUrl={page.currentPage === 2 ? "/" : page.url.prev}
+		prevUrl={page.url.prev}
 		nextUrl={page.url.next}
 		current={page.currentPage}
 		last={page.lastPage}

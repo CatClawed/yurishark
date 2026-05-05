@@ -6,7 +6,6 @@
     display: block;
     margin: 0 auto;
     border-radius: 12px;
-    box-shadow: var(--box-shadow);
 }
 
 .prose {
@@ -35,4 +34,33 @@
 
 .last-updated-on {
     font-style: italic;
+}
+
+.content-warning {
+    background-color: rgb(255, 211, 218);
+    border-radius: 5px;
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+}
+
+.tags {
+    padding: 1em;
+    flex-wrap: wrap;
+    display: flex;
+    gap: 0.5em 0.5em;
+    svg {
+        height: auto;
+        width: 2em;
+    }
+    a {
+        background-color: var(--header-bg);
+        padding: 0.3em 0.6em;
+        border-radius: 10px;
+        color: white;
+        font-weight: 500;
+    }
+    a:hover {
+        color: white;
+        text-decoration: underline;
+    }
 }
