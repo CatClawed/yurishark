@@ -1,6 +1,6 @@
 ---
 title: 'Magical Girl Witch Trials Review'
-description: 'The smile that broke the world.'
+description: 'Manosaba really wants you to love these traumatized girls.'
 pubDate: 'May 7 2026'
 heroImage: 'thumb.webp'
 contentWarning: Implied rape, suicide, self harm, several things really. I don't think it's the rawest look at traumatic topics, but they are certainly not shied away from.
