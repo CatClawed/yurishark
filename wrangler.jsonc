@@ -2,6 +2,12 @@
   "name": "yurishark",
   "compatibility_date": "2026-05-07", // Update to the day you deploy
   "assets": {
-    "directory": "./dist",
-  }
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "yurishark.com",
+      "custom_domain": true
+    }
+  ]
 }
