@@ -143,6 +143,7 @@ blockquote {
 
 	main {
 		padding: 1em;
+		max-width: calc(100dvw - 2em);
 	}
 }
 
