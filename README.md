@@ -1,9 +1,9 @@
 
 # About the file structure
 
-URL paths use the **folder names** within `/content/blog`. The filenames do not matter. For instance, `/content/blog/about/article.md` will display the article at `/about`.
+URL paths use the **folder names** within `/content`. The filenames do not matter. For instance, `/content/about/_article.md` will display the article at `/about`.
 
-**Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `article.md` or `article.mdx` for clarity.
+**Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `_article.md` or `_article.mdx` for clarity.
 
 Articles without post dates will be excluded from the main page blog list. This is useful for informational pages.
 
@@ -23,3 +23,5 @@ All commands are run from the root of the project, from a terminal:
 # License
 
 Code is under GPL-3.0. The exception is anything under `/src/content`. This is under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+
+Font awesome icons are provided under [their license.](https://fontawesome.com/license/free)

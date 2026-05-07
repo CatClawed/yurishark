@@ -25,4 +25,4 @@ pnpm-debug.log*
 
 .vscode/
 
-src/content
+src/content/drafts

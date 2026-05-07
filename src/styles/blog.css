@@ -49,8 +49,10 @@
     display: flex;
     gap: 0.5em 0.5em;
     svg {
-        height: auto;
+        height: 2em;
         width: 2em;
+        margin-top: auto;
+        margin-bottom: auto;
     }
     a {
         background-color: var(--header-bg);
@@ -62,5 +64,23 @@
     a:hover {
         color: white;
         text-decoration: underline;
+    }
+}
+
+.bw-notice {
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    border-radius: 5px;
+    background-color: #caa68b;
+}
+
+.score {
+    text-align: center;
+    svg {
+        height: 2.5em;
+        width: 2.5em;
+        stroke: black;
+        stroke-width: 8%;
+        stroke-linejoin: round;
     }
 }

@@ -7,7 +7,7 @@ import path from 'path';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://yurishark.com',
   integrations: [mdx(), sitemap()],
   vite: {
     resolve: {

@@ -1,8 +1,7 @@
 footer {
-	padding: 2em 1em 2em 1em;
+	padding: 1em;
 	background: var(--footer-bg);
 	color: rgb(var(--gray));
-	text-align: center;
 }
 
 .social-links {
@@ -12,15 +11,26 @@ footer {
 	margin-top: 1em;
 }
 
-.social-links span {
-	vertical-align: super; /* this feels dirty lol */
-}
-
 .social-links a {
 	text-decoration: none;
 	color: rgb(var(--gray));
+	display: flex;
+	margin: auto;
+	line-height: 2em;
 }
 
 .social-links a:hover {
 	color: rgb(var(--gray-dark));
+
+	svg {
+		fill: rgb(var(--gray-dark))
+	}
+
+}
+
+.social-links svg {
+	height: 2em;
+	width: 2em;
+	fill: rgb(var(--gray));
+	margin-left: 0.5em;
 }
