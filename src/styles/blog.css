@@ -48,12 +48,14 @@
     flex-wrap: wrap;
     display: flex;
     gap: 0.5em 0.5em;
+
     svg {
         height: 2em;
         width: 2em;
         margin-top: auto;
         margin-bottom: auto;
     }
+
     a {
         background-color: var(--header-bg);
         padding: 0.3em 0.6em;
@@ -61,6 +63,7 @@
         color: white;
         font-weight: 500;
     }
+
     a:hover {
         color: white;
         text-decoration: underline;
@@ -76,11 +79,66 @@
 
 .score {
     text-align: center;
+
     svg {
         height: 2.5em;
         width: 2.5em;
         stroke: black;
         stroke-width: 8%;
         stroke-linejoin: round;
+    }
+}
+
+.close-button {
+    display: block;
+    background: none;
+    grid-area: trhs;
+    cursor: zoom-out;
+    padding-left: 50%;
+    border: none;
+}
+
+.lightbox-dialog {
+    button {
+      opacity: 1;
+      z-index: 999;
+      outline: none;
+      border: none;
+      /* Style the SVG  icons*/
+      svg {
+        transition: all 0.2s ease-in-out;
+        padding: 0;
+        aspect-ratio: 1 / 1;
+        width: 38px;
+        height: 100%;
+        color: oklch(59.048% 0.00771 277.034 / 0.75);
+      }
+      &:hover svg {
+        color: oklch(85.944% 0.09501 199.777 / 0.95);
+      }
+    }
+}
+
+.lightbox-dialog[open] {
+    display: grid;
+    grid-template-rows: [main-start] 5ch [interior-start] 1fr [interior-end] 5ch [main-end];
+    grid-template-columns: [main-start] 10ch [interior-start] 1fr[interior-end] 10ch [main-end];
+    /* named grid areas used for navigation positioning */
+    grid-template-areas:
+        'tlhs top trhs'
+        'clhs content crhs';
+    transform: translateX(0);
+    /* Slide in */
+    max-width: 100%;
+    width: 100dvw;
+    height: 100dvh;
+    max-height: 100%;
+    background: rgba(0,0,0,0.2);
+    border: none;
+    padding: 0;
+
+    img {
+        grid-area: content;
+        margin: auto;
     }
 }

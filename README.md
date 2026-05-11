@@ -7,7 +7,7 @@ URL paths use the **folder names** within `/content`. The filenames do not matte
 
 Articles without post dates will be excluded from the main page blog list. This is useful for informational pages.
 
-## 🧞 Commands
+# Commands
 
 All commands are run from the root of the project, from a terminal:
 
@@ -24,4 +24,8 @@ All commands are run from the root of the project, from a terminal:
 
 Code is under GPL-3.0. The exception is anything under `/src/content`. This is under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
 
-Font awesome icons are provided under [their license.](https://fontawesome.com/license/free)
+# Credits
+
+Font awesome icons are provided under [their license](https://fontawesome.com/license/free).
+
+Lightbox code (especially styling) partially lifted from [astro-pandabox](https://github.com/SaintSin/astro-pandabox).

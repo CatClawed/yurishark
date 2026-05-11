@@ -42,24 +42,28 @@ const {
 				</div>
 				<h1>{title}</h1>
 				{
-				score && (
-					<div class="score">
-						{
-							Array.from({ length: 5 }).map((_, i) => {
-							// i starts at 0, so we check if the star position (i + 1) 
-							// is less than or equal to our score.
-							const isFilled = i < score;
+					score && (
+						<div class="score">
+							{Array.from({ length: 5 }).map((_, i) => {
+								// i starts at 0, so we check if the star position (i + 1)
+								// is less than or equal to our score.
+								const isFilled = i < score;
 
 								return (
-									<svg style={isFilled ? "fill:gold;" : "fill:gray;"}>
-										<use href="/shark.svg#fa-star"></use>
+									<svg
+										style={
+											isFilled
+												? "fill:gold;"
+												: "fill:gray;"
+										}
+									>
+										<use href="/shark.svg#fa-star" />
 									</svg>
 								);
-							})
-  						}
-					</div>
-				)
-			}
+							})}
+						</div>
+					)
+				}
 			</div>
 			{
 				contentWarning && (
@@ -73,16 +77,38 @@ const {
 		{
 			tags.length > 0 && (
 				<div class="tags">
-					<svg><use href="/shark.svg#fa-tag"></use></svg>
-					{
-						tags.map((tag) => (
-							<a href={`/tags/${tag.toLowerCase().replace(/\s+/g, "-")}`}>
-								{tag}
-							</a>
-						))
-					}
+					<svg>
+						<use href="/shark.svg#fa-tag" />
+					</svg>
+					{tags.map((tag) => (
+						<a
+							href={`/tags/${tag.toLowerCase().replace(/\s+/g, "-")}`}
+						>
+							{tag}
+						</a>
+					))}
 				</div>
 			)
 		}
+		<dialog id="image-lightbox" class="lightbox-dialog">
+			<img id="image-lightbox-img" src="" alt="" />
+			<button id="image-lightbox-close" aria-label="close" class="close-button">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="32"
+					height="32"
+					viewBox="0 0 32 32"
+				>
+					<path
+						fill="currentColor"
+						d="M16 2C8.2 2 2 8.2 2 16s6.2 14 14 14s14-6.2 14-14S23.8 2 16 2m5.4 21L16 17.6L10.6 23L9 21.4l5.4-5.4L9 10.6L10.6 9l5.4 5.4L21.4 9l1.6 1.6l-5.4 5.4l5.4 5.4z"
+					>
+					</path>
+				</svg>
+			</button>
+		</dialog>
 	</article>
 </MainLayout>
+<script>
+	import "@app/utils/image-lightbox.ts";
+</script>
