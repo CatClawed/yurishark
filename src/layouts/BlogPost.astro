@@ -23,7 +23,12 @@ const {
 		<div class="hero-image">
 			{
 				heroImage && (
-					<Image width={1020} height={510} src={heroImage} alt="" />
+					<Image
+						src={heroImage}
+						widths={[720, 1080]}
+						sizes="(max-width: 47rem) 100vw, 45rem"
+						alt=""
+					/>
 				)
 			}
 		</div>
@@ -43,7 +48,7 @@ const {
 				<h1>{title}</h1>
 				{
 					score && (
-						<div class="score">
+						<div class="score" role="img" aria-label={`Score: ${score} out of 5`}>
 							{Array.from({ length: 5 }).map((_, i) => {
 								// i starts at 0, so we check if the star position (i + 1)
 								// is less than or equal to our score.
@@ -51,6 +56,7 @@ const {
 
 								return (
 									<svg
+										aria-hidden="true"
 										style={
 											isFilled
 												? "fill:gold;"
@@ -68,7 +74,10 @@ const {
 			{
 				contentWarning && (
 					<div class="content-warning">
-						<b>Content Warning:</b> {contentWarning}
+						<svg aria-hidden="true">
+							<use href="/shark.svg#fa-warn" />
+						</svg>
+						<div><b>Content Warning:</b> {contentWarning}</div>
 					</div>
 				)
 			}
@@ -77,10 +86,10 @@ const {
 		{
 			tags.length > 0 && (
 				<div class="tags">
-					<svg>
+					<svg aria-hidden="true">
 						<use href="/shark.svg#fa-tag" />
 					</svg>
-					{tags.map((tag) => (
+					{tags.map((tag: string) => (
 						<a
 							href={`/tags/${tag.toLowerCase().replace(/\s+/g, "-")}`}
 						>
@@ -94,6 +103,7 @@ const {
 			<img id="image-lightbox-img" src="" alt="" />
 			<button id="image-lightbox-close" aria-label="close" class="close-button">
 				<svg
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="32"
 					height="32"
@@ -110,5 +120,5 @@ const {
 	</article>
 </MainLayout>
 <script>
-	import "@app/utils/image-lightbox.ts";
+	import "@app/utils/image-lightbox";
 </script>

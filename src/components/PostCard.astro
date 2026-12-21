@@ -1,7 +1,12 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import FormattedDate from './FormattedDate.astro';
 import { getFolderSlug } from '@app/utils/get-slug';
+
+interface Props {
+    post: CollectionEntry<'blog'>;
+}
 
 const { post } = Astro.props;
 const slug = getFolderSlug(post);
@@ -9,11 +14,18 @@ const slug = getFolderSlug(post);
 <li>
     <a href={`/${slug}`}>
         {post.data.heroImage && (
-            <Image width={720} height={360} src={post.data.heroImage} alt="" />
+            <Image
+                src={post.data.heroImage}
+                widths={[360, 720, 1080]}
+                sizes="(max-width: 720px) 100vw, 45rem"
+                alt=""
+            />
         )}
-        <h4 class="list-title">{post.data.title}</h4>
-        <p class="list-date">
-            <FormattedDate date={post.data.pubDate} />
-        </p>
+        <h2 class="list-title">{post.data.title}</h2>
+        {post.data.pubDate && (
+            <p class="list-date">
+                <FormattedDate date={post.data.pubDate} />
+            </p>
+        )}
     </a>
 </li>

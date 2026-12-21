@@ -1,7 +1,7 @@
 
 # About the file structure
 
-URL paths use the **folder names** within `/content`. The filenames do not matter. For instance, `/content/about/_article.md` will display the article at `/about`.
+URL paths use the **folder names** within `/_content`. The filenames do not matter. For instance, `/_content/about/_article.md` will display the article at `/about`.
 
 **Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `_article.md` or `_article.mdx` for clarity.
 
@@ -22,7 +22,7 @@ All commands are run from the root of the project, from a terminal:
 
 # License
 
-Code is under GPL-3.0. The exception is anything under `/src/content`. This is under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+Code is under GPL-3.0. The exception is anything under `/src/_content`. This is under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
 
 # Credits
 

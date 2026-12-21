@@ -4,15 +4,16 @@
 
 .hero-image img {
     display: block;
+    height: auto;
     margin: 0 auto;
     border-radius: 12px;
 }
 
 .prose {
-    width: 720px;
-    max-width: calc(100% - 2em);
+    width: 100%;
+    max-width: 45rem;
     margin: auto;
-    padding: 1em;
+    padding: 1em 0;
     color: rgb(var(--gray-dark));
 }
 
@@ -37,10 +38,19 @@
 }
 
 .content-warning {
-    background-color: rgb(255, 211, 218);
-    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    background-color: var(--warning);
+    border-radius: 8px;
     padding: 0.5em 1em;
     font-size: 0.8em;
+
+    svg {
+        flex-shrink: 0;
+        width: 2.5em;
+        height: 2.5em;
+    }
 }
 
 .tags {
@@ -73,8 +83,66 @@
 .bw-notice {
     padding: 0.5em 1em;
     font-size: 0.8em;
-    border-radius: 5px;
+    border-radius: 8px;
     background-color: #caa68b;
+}
+
+.spoiler {
+    margin: 1.5em 0;
+    border: 1px solid rgba(var(--gray), 0.35);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.55);
+    overflow: hidden;
+
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        cursor: pointer;
+        padding: 0.65em 1em;
+        font-weight: 700;
+        color: white;
+        background-color: var(--header-bg);
+        list-style: none;
+        user-select: none;
+        transition: filter 0.15s ease;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::before {
+            content: "▶";
+            font-size: 0.75em;
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+    }
+
+    &[open] summary::before {
+        transform: rotate(90deg);
+    }
+
+    & > :not(summary) {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    & > :nth-child(2) {
+        margin-top: 1rem;
+    }
+
+    & > :last-child:not(summary) {
+        margin-bottom: 1rem;
+    }
 }
 
 .score {
@@ -93,8 +161,10 @@
     display: block;
     background: none;
     grid-area: trhs;
+    justify-self: end;
+    align-self: center;
     cursor: zoom-out;
-    padding-left: 50%;
+    padding: 0;
     border: none;
 }
 
@@ -121,8 +191,8 @@
 
 .lightbox-dialog[open] {
     display: grid;
-    grid-template-rows: [main-start] 5ch [interior-start] 1fr [interior-end] 5ch [main-end];
-    grid-template-columns: [main-start] 10ch [interior-start] 1fr[interior-end] 10ch [main-end];
+    grid-template-rows: [main-start] clamp(2rem, 5vh, 4rem) [interior-start] 1fr [interior-end] clamp(2rem, 5vh, 4rem) [main-end];
+    grid-template-columns: [main-start] clamp(2rem, 5vw, 5rem) [interior-start] 1fr [interior-end] clamp(2rem, 5vw, 5rem) [main-end];
     /* named grid areas used for navigation positioning */
     grid-template-areas:
         'tlhs top trhs'
@@ -133,12 +203,37 @@
     width: 100dvw;
     height: 100dvh;
     max-height: 100%;
-    background: rgba(0,0,0,0.2);
+    background: rgba(0, 0, 0, 0.75);
     border: none;
     padding: 0;
 
     img {
         grid-area: content;
         margin: auto;
+        max-width: 100%;
+        max-height: calc(100dvh - 10ch);
+        object-fit: contain;
+    }
+}
+
+.level-of-yuri {
+    background: var(--yuri-level);
+    border-radius: 8px;
+    padding: 0.5em 1em;
+    margin-bottom: 1em;
+
+    &::before {
+        content: "Level of Yuri";
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.5em;
+    }
+
+    & > :first-child {
+        margin-top: 0;
+    }
+
+    & > :last-child {
+        margin-bottom: 0;
     }
 }

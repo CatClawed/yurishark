@@ -5,6 +5,7 @@ import type { CollectionEntry } from "astro:content";
 type Props = CollectionEntry<"blog">["data"];
 ---
 
-<MainLayout title="" description="">
-	404
+<MainLayout title="404 - Page Not Found" description="The requested page could not be found.">
+	<h1>404 - Page Not Found</h1>
+	<p>Sorry, the page you are looking for doesn't exist. <a href="/">Return home</a>.</p>
 </MainLayout>

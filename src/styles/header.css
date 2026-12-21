@@ -18,9 +18,17 @@
 
     a {
         padding: 1em 0.5em;
-        color: var(--black);
+        color: white;
         border-bottom: 4px solid transparent;
         text-decoration: none;
+    }
+
+    a:hover {
+        border-bottom-color: white;
+    }
+
+    a:focus-visible {
+        outline-color: white;
     }
 }
 

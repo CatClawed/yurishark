@@ -27,3 +27,4 @@ pnpm-debug.log*
 .vscode/
 
 src/content/drafts
+.harper-dictionary.txt

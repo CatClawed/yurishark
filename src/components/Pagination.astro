@@ -1,7 +1,14 @@
 ---
+interface Props {
+    prevUrl?: string | null;
+    nextUrl?: string | null;
+    current?: number;
+    last?: number;
+}
+
 const { prevUrl, nextUrl, current, last } = Astro.props;
 ---
-<nav class="pagination">
+<nav class="pagination" aria-label="Pagination">
     {prevUrl ? <a href={prevUrl}>&larr; Previous</a> : <div />}
     
     {current && last ? <span>Page {current} of {last}</span> : <div />}

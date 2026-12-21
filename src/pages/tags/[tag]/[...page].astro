@@ -1,42 +1,52 @@
 ---
 import { POSTS_PER_PAGE, SITE_DESCRIPTION } from "@app/consts";
-import Pagination from '@components/Pagination.astro';
-import PostCard from '@components/PostCard.astro';
-import MainLayout from '@layouts/MainLayout.astro';
-import { getCollection } from 'astro:content';
+import Pagination from "@components/Pagination.astro";
+import PostCard from "@components/PostCard.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import type { GetStaticPathsOptions, Page } from "astro";
+import { getCollection, type CollectionEntry } from "astro:content";
 
-export async function getStaticPaths({ paginate }) {
-    const allPosts = (await getCollection('blog'))
-        .filter((p) => p.data.pubDate)
-        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+    const allPosts = (await getCollection("blog"))
+        .filter((p: CollectionEntry<"blog">) => p.data.pubDate)
+        .sort((a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0));
 
-    const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
+    const uniqueTags: string[] = [
+        ...new Set(allPosts.flatMap((post: CollectionEntry<"blog">) => post.data.tags)),
+    ];
 
-    return uniqueTags.flatMap((tag) => {
-        const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag));
-        
+    return uniqueTags.flatMap((tag: string) => {
+        const filteredPosts = allPosts.filter((post: CollectionEntry<"blog">) =>
+            post.data.tags.includes(tag),
+        );
+
         return paginate(filteredPosts, {
-            params: { tag: tag.toLowerCase().replace(/\s+/g, '-') },
-			props: { tagName: tag },
+            params: { tag: tag.toLowerCase().replace(/\s+/g, "-") },
+            props: { tagName: tag },
             pageSize: POSTS_PER_PAGE,
         });
     });
 }
 
+interface Props {
+    page: Page<CollectionEntry<"blog">>;
+    tagName: string;
+}
+
 const { page, tagName } = Astro.props;
 ---
 
-<MainLayout title={'Archive: ' + tagName} description={SITE_DESCRIPTION}>
-	<h1>Archive: {tagName}</h1>
-	<section class="post-card">
-		<ul>
-			{page.data.map((post) => <PostCard post={post} />)}
-		</ul>
-	</section>
-	<Pagination
-		prevUrl={page.url.prev}
-		nextUrl={page.url.next}
-		current={page.currentPage}
-		last={page.lastPage}
-	/>
+<MainLayout title={"Archive: " + tagName} description={SITE_DESCRIPTION}>
+    <h1>Archive: {tagName}</h1>
+    <section class="post-card">
+        <ul>
+            {page.data.map((post: CollectionEntry<"blog">) => <PostCard post={post} />)}
+        </ul>
+    </section>
+    <Pagination
+        prevUrl={page.url.prev}
+        nextUrl={page.url.next}
+        current={page.currentPage}
+        last={page.lastPage}
+    />
 </MainLayout>

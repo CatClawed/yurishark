@@ -2,12 +2,12 @@
 import Pagination from "@components/Pagination.astro";
 import PostCard from "@components/PostCard.astro";
 import MainLayout from "@layouts/MainLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { POSTS_PER_PAGE, SITE_DESCRIPTION, SITE_TITLE } from "@app/consts";
 
 const posts = (await getCollection("blog"))
-	.filter((post) => post.data.pubDate)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+	.filter((post: CollectionEntry<"blog">) => post.data.pubDate)
+	.sort((a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0));
 ---
 
 <MainLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -16,7 +16,7 @@ const posts = (await getCollection("blog"))
 			{
 				posts
 					.slice(0, POSTS_PER_PAGE + 1)
-					.map((post) => <PostCard post={post} />)
+					.map((post: CollectionEntry<"blog">) => <PostCard post={post} />)
 			}
 		</ul>
 	</section>

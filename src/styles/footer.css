@@ -1,7 +1,7 @@
 footer {
 	padding: 1em;
 	background: var(--footer-bg);
-	color: rgb(var(--gray));
+	color: rgb(var(--gray-dark));
 }
 
 .social-links {
@@ -13,24 +13,24 @@ footer {
 
 .social-links a {
 	text-decoration: none;
-	color: rgb(var(--gray));
+	color: rgb(var(--gray-dark));
 	display: flex;
 	margin: auto;
 	line-height: 2em;
 }
 
 .social-links a:hover {
-	color: rgb(var(--gray-dark));
+	color: rgb(var(--black));
+	text-decoration: underline;
 
 	svg {
-		fill: rgb(var(--gray-dark))
+		fill: rgb(var(--black));
 	}
-
 }
 
 .social-links svg {
 	height: 2em;
 	width: 2em;
-	fill: rgb(var(--gray));
+	fill: rgb(var(--gray-dark));
 	margin-left: 0.5em;
 }
