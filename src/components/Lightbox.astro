@@ -1,0 +1,47 @@
+---
+---
+
+<dialog class="lightbox" aria-label="Enlarged image">
+    <button type="button" class="lightbox-close" aria-label="Close">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </button>
+    <img alt="" />
+</dialog>
+
+<script>
+    const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+    const full = dialog?.querySelector('img');
+    const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (dialog && full && hasMouse) {
+        document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
+            if (img.closest('a, button')) return;
+
+            // A real button gives us focus, Enter and Space for free
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'lightbox-trigger';
+            trigger.setAttribute('aria-haspopup', 'dialog');
+            // With alt text, the image itself names the button
+            if (!img.alt) trigger.setAttribute('aria-label', 'Enlarge image');
+
+            const target = img.closest('picture') ?? img;
+            target.replaceWith(trigger);
+            trigger.append(target);
+
+            trigger.addEventListener('click', () => {
+                // Let responsive images load a version sized for the whole screen
+                full.sizes = '100vw';
+                full.srcset = img.srcset;
+                full.src = img.src;
+                full.alt = img.alt;
+                dialog.showModal();
+            });
+        });
+
+        // Click anywhere to close. Esc already works.
+        dialog.addEventListener('click', () => dialog.close());
+    }
+</script>

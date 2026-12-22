@@ -3,7 +3,7 @@
 
 URL paths use the **folder names** within `/_content`. The filenames do not matter. For instance, `/_content/about/_article.md` will display the article at `/about`.
 
-**Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `_article.md` or `_article.mdx` for clarity.
+**Do not have multiple `.md` files in folders.** The article name does not matter, but name them all `_article.md` for clarity.
 
 Articles without post dates will be excluded from the main page blog list. This is useful for informational pages.
 

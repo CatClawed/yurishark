@@ -8,15 +8,18 @@
 @import "blog-list.css";
 @import "footer.css";
 @import "header.css";
+@import "lightbox.css";
 
 :root {
 	--header-bg: #3F75A1;
 	--main-bg: #e8f4fd;
-	--footer-bg: linear-gradient(180deg,rgba(244, 229, 189, 1) 0%, rgba(194, 166, 122, 1) 100%);
+	--footer-bg: linear-gradient(180deg,rgba(251, 225, 157, 1) 0%, rgba(166, 131, 73, 1) 100%);
 
 	--accent: #EF6F6C;
 	--warning: #ffde90;
 	--yuri-level: #FDDCDB;
+
+	--sand-bg: url("/white-sand.png"); /* https://transparenttextures.com/　*/
 
 	--black: 15, 18, 25;
 	--gray: 96, 115, 159;

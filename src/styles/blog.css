@@ -168,54 +168,6 @@
     border: none;
 }
 
-.lightbox-dialog {
-    button {
-      opacity: 1;
-      z-index: 999;
-      outline: none;
-      border: none;
-      /* Style the SVG  icons*/
-      svg {
-        transition: all 0.2s ease-in-out;
-        padding: 0;
-        aspect-ratio: 1 / 1;
-        width: 38px;
-        height: 100%;
-        color: oklch(59.048% 0.00771 277.034 / 0.75);
-      }
-      &:hover svg {
-        color: oklch(85.944% 0.09501 199.777 / 0.95);
-      }
-    }
-}
-
-.lightbox-dialog[open] {
-    display: grid;
-    grid-template-rows: [main-start] clamp(2rem, 5vh, 4rem) [interior-start] 1fr [interior-end] clamp(2rem, 5vh, 4rem) [main-end];
-    grid-template-columns: [main-start] clamp(2rem, 5vw, 5rem) [interior-start] 1fr [interior-end] clamp(2rem, 5vw, 5rem) [main-end];
-    /* named grid areas used for navigation positioning */
-    grid-template-areas:
-        'tlhs top trhs'
-        'clhs content crhs';
-    transform: translateX(0);
-    /* Slide in */
-    max-width: 100%;
-    width: 100dvw;
-    height: 100dvh;
-    max-height: 100%;
-    background: rgba(0, 0, 0, 0.75);
-    border: none;
-    padding: 0;
-
-    img {
-        grid-area: content;
-        margin: auto;
-        max-width: 100%;
-        max-height: calc(100dvh - 10ch);
-        object-fit: contain;
-    }
-}
-
 .level-of-yuri {
     background: var(--yuri-level);
     border-radius: 8px;
