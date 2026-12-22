@@ -14,11 +14,9 @@ Honoka is a 20 year old woman attending university in Sapporo, Hokkaido. She's i
 
 Quite unlike her poetry, however, what is written in this book full of archaic Italian is research on blood magic. It is not entirely clear why Honoka decided to follow the steps outlined in the book as her suicide method, but she follows it perfectly and finds herself in another world. This is a sealed off version of Sapporo from over 100 years in the past, and there is a small community here. Lost, panicked, and confused, a pretty woman, Yasue, reaches out to her. She's soon smitten with her radiant smile.
 
-<div class="level-of-yuri">
-
+:::yuri
 This is very plainly yuri, even for side characters. The leading ladies do in fact get together and it is not ambiguous at all.
-
-</div>
+:::
 
 ## Our leading ladies
 
@@ -40,8 +38,7 @@ It's odd. The relationship is unhealthy, but the girls are not bad people. I fee
 
 To talk about the 'soapboxing', however, I need to talk about spoilers.
 
-<details class="spoiler">
-<summary>Act 2 (and beyond) spoilers</summary>
+:::spoiler[Act 2 (and beyond) spoilers]
 
 The instant Honoka touched blood magic, a bunch of people immediately started keeping tabs on her. Among them is a girl who poses as a librarian, Shino.
 
@@ -59,7 +56,7 @@ Shino is meant to drive the point of the VN home. She gets on her soapbox toward
 
 A big thing I don't understand is what Shino thinks there is to live for. When you've lost it all and can only kick yourself for being useless against fate, what exactly awaits you? What is worth living for? Am I simply supposed to agree that life is worth living? I don't think that's a black and white issue, and Shino provides no real statements on this matter.
 
-</details>
+:::
 
 ## Half-baked
 

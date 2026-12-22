@@ -18,7 +18,7 @@ In many ways, I feel unqualified to write about this VN. My Japanese is not that
 
 And I really struggled. Manosaba is supposed to be around 30 hours; I fought for over 150 hours to read it. Despite all that, I feel compelled to say something. A lot of things.
 
-<div class="level-of-yuri">
+:::yuri
 
 * A couple bad ends are plainly yuri.
 * There is a character who is ambiguously gay for another girl, it's a major part of her motivations.
@@ -27,7 +27,8 @@ And I really struggled. Manosaba is supposed to be around 30 hours; I fought for
 * It's very clear in the text that the protagonist was in love with another girl at some point in her past.
 
 Verdict: Light yuri. Won't satisfy people who need explicit confirmation, will probably give you multiple ships to enjoy.
-</div>
+
+:::
 
 ## General Flow
 

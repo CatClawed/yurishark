@@ -1,6 +1,7 @@
 // @ts-check
 
 import { SITE_URL } from '@app/consts';
+import { boxes } from '@app/utils/boxes';
 import { externalLinks } from '@app/utils/external-links';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
@@ -12,7 +13,13 @@ export default defineConfig({
   site: SITE_URL,
   integrations: [sitemap()],
    markdown: {
-    processor: satteri({ hastPlugins: [externalLinks] }),
+    processor: satteri(
+      {
+        features: { directive: true },
+        mdastPlugins: [boxes],
+        hastPlugins: [externalLinks],
+      }
+    ),
   },
   vite: {
     resolve: {

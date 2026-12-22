@@ -141,12 +141,12 @@ The second stars the best protag and I will fight you. The third is carried by i
 
 The fourth... it just isn't worth the build up, it's mostly readable because Suoh and Erika are great, and Rikka becomes a real character again.
 
-<details class="spoiler">
-<summary>A full series complaint (some spoilers)</summary>
+
+:::spoiler[A full series complaint (some spoilers)]
 
 The author has an obnoxious betrayal fetish, and goes out of their way to make otherwise good characters – Rikka in the first game, Yuzuriha in the last – do stupid acts of betrayal. It was really stupid and hard to believe in Hiver.
 
-</details>
+:::
 
 **Heart of the Woods** (Lewd Patch)
 
