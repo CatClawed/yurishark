@@ -27,6 +27,6 @@
     "esbuild@0.28.2": true,
     "sharp@0.35.5": true,
     "sharp@0.34.5": true,
-    "workerd@1.20261216.1": true
+    "workerd@1.20261217.1": true
   }
 }

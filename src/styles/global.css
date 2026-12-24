@@ -10,6 +10,14 @@
 @import "header.css";
 @import "lightbox.css";
 
+@font-face {
+  font-family: 'Nocturne';
+  src: url('/fonts/NocturneSerif-Regular.woff');
+  font-style: normal;
+  font-display: swap;
+}
+
+
 :root {
 	--header-bg: #3F75A1;
 	--main-bg: #e8f4fd;
@@ -43,10 +51,10 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	line-height: 1.7;
 	display: grid;
 	min-height: 100dvh;
 	grid-template-rows: auto 1fr auto;
+	line-height: 1.7;
 }
 
 main {
@@ -64,18 +72,19 @@ h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
 	line-height: 1.2;
+	font-family: 'Nocturne', 'Palatino Linotype', Georgia, 'Noto Serif', 'Liberation Serif', serif;
 }
 
 h1 {
-	font-size: 3.052em;
+	font-size: 2.8em;
 }
 
 h2 {
-	font-size: 2.441em;
+	font-size: 2.3em;
 }
 
 h3 {
-	font-size: 1.953em;
+	font-size: 1.8em;
 }
 
 h4 {
@@ -111,12 +120,8 @@ p {
 
 textarea {
 	width: 100%;
-	font-size: 16px;
 }
 
-input {
-	font-size: 16px;
-}
 
 table {
 	width: 100%;

@@ -26,6 +26,14 @@ Code is under GPL-3.0. The exception is anything under `/src/_content`. This is 
 
 # Credits
 
+lilies by yogi rista from <a href="https://thenounproject.com/browse/icons/term/lilies/" target="_blank" title="lilies Icons">Noun Project</a> (CC BY 3.0). This is embedded in `shark.svg`
+
+Logo font modified from [Death of Typography](https://deathoftypography.com) under the SIL OPEN FONT LICENSE.
+
+Nocturne font is from [warszawskie-kroje](https://github.com/warszawskie-kroje/nocturne) under the SIL OPEN FONT LICENSE.
+
+Sand texture from [Transparent Textures](https://transparenttextures.com/).
+
 Font awesome icons are provided under [their license](https://fontawesome.com/license/free).
 
 Lightbox code (especially styling) partially lifted from [astro-pandabox](https://github.com/SaintSin/astro-pandabox).
