@@ -70,13 +70,13 @@
 .list-title {
     margin: 0;
     font-size: 1.563em;
-    color: rgb(var(--black));
+    color: var(--heading-color);
     line-height: 1;
 }
 
 .list-date {
     margin: 0;
-    color: rgb(var(--gray));
+    color: var(--gray);
 }
 
 .pagination {

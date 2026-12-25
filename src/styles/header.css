@@ -1,86 +1,93 @@
-	.header {
-		margin: 0;
-		padding: 0 1em;
-		background: var(--header-bg);
-		color: white;
-	}
+.edge {
+    filter:
+		drop-shadow(1px 1px 0 #0006)
+        drop-shadow(3px 4px 1px #d5f8f8)
+        drop-shadow(-5px 0 2px #bd6e0d);
+}
 
-	.header-navigation {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
+.header {
+    margin: 0;
+    padding: 0 1em 0.8em;
+    background: linear-gradient(#ef6f6c, #f28275, #f4957e, #f7a988);
+    color: black;
+    mask:
+        linear-gradient(0, #0000 2em, #000 0),
+        radial-gradient(1.4em, #000 calc(100% - 1px), #0000) bottom / 2.3em 4em,
+        radial-gradient(2em, #000 calc(100% - 1px), #0000) 1em bottom / 7.1em 4em,
+        radial-gradient(1.7em, #000 calc(100% - 1px), #0000) 4em bottom / 5.3em 4em;
+}
 
-		a {
-			padding: 1em 0.5em;
-			color: white;
-			text-decoration: none;
-			white-space: nowrap;
-		}
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 0.5rem;
 
-		a:focus-visible {
-			outline-color: white;
-		}
-	}
+    a {
+        padding: 1em 0.5em;
+        color: white;
+        fill: currentColor;
+        stroke: #0006;
+        text-decoration: none;
+        white-space: nowrap;
 
-	.header-logo {
-		flex: 0 1 auto;
-		min-width: 0;
-
-		svg {
-			display: block;
-			width: auto;
-			max-width: 100%;
-			height: auto;
-			max-height: 36.72px;
-            fill: white;
-		}
-        :hover {
-            fill: var(--accent);
+        &:hover,
+        &:focus-visible {
+            color: black;
         }
-	}
 
-	.internal-links {
-		flex-shrink: 0;
+        &:focus-visible {
+            outline-color: black;
+        }
+    }
+}
 
-		a {
-			display: inline-flex;
-			align-items: center;
-			gap: 10px;
-			font-weight: 500;
-			line-height: 1;
+.header-logo {
+    min-width: 0;
 
-			svg {
-				display: block;
-				flex-shrink: 0;
-				width: 2em;
-				height: 2em;
-				fill: currentColor;
-			}
-		}
-	}
+    svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        max-height: 36.72px;
+    }
+}
 
-	@media (max-width: 420px) {
-		.header {
-			padding: 0 0.5rem;
-		}
+.internal-links {
+    flex-shrink: 0;
 
-		.header-navigation a {
-			padding: 0.75rem 0.25rem;
-			font-size: 0.9rem;
-		}
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        line-height: 1;
+    }
 
-		.header-logo svg {
-			max-height: 28px;
-		}
+    svg {
+        flex-shrink: 0;
+        width: 2em;
+        height: 2em;
+    }
+}
 
-		.internal-links a {
-			gap: 10px;
+@media (max-width: 420px) {
+    .header {
+        padding: 0 0.7rem 0.7rem;
+        clip-path: shape(from 0 0,vline to calc(100% - 5px),curve to 5.17% calc(100% - 5.5px) with 3.45% calc(100% - 4px),smooth to 8.62% calc(100% - 5.5px),smooth to 12.07% calc(100% - 2px),smooth to 15.52% calc(100% - 1px),smooth to 18.97% calc(100% - 3px),smooth to 22.41% calc(100% - 5px),smooth to 25.86% calc(100% - 4.5px),smooth to 29.31% calc(100% - 4px),smooth to 32.76% calc(100% - 6px),smooth to 36.21% calc(100% - 8.5px),smooth to 39.66% calc(100% - 6px),smooth to 43.1% calc(100% - 5px),smooth to 46.55% calc(100% - 6px),smooth to 50% calc(100% - 4px),smooth to 53.45% calc(100% - 6px),smooth to 56.9% calc(100% - 5px),smooth to 60.34% calc(100% - 5px),smooth to 63.79% calc(100% - 8.5px),smooth to 67.24% calc(100% - 5px),smooth to 70.69% calc(100% - 5.5px),smooth to 74.14% calc(100% - 7px),smooth to 77.59% calc(100% - 4.5px),smooth to 81.03% calc(100% - 4px),smooth to 84.48% calc(100% - 5.5px),smooth to 87.93% calc(100% - 7.5px),smooth to 91.38% calc(100% - 7px),smooth to 94.83% calc(100% - 5.5px),smooth to 100% calc(100% - 5px),vline to 0, hline to 0);
+    }
 
-			svg {
-				width: 1.5em;
-                height: 1.5em;
+    .header-navigation a {
+        padding: 0.75rem 0.25rem;
+        font-size: 0.9rem;
+    }
 
-			}
-		}
-	}
+    .header-logo svg {
+        max-height: 28px;
+    }
+
+    .internal-links svg {
+        width: 1.5em;
+        height: 1.5em;
+    }
+}

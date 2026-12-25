@@ -19,20 +19,31 @@
 
 
 :root {
-	--header-bg: #3F75A1;
-	--main-bg: #e8f4fd;
-	--footer-bg: linear-gradient(180deg,rgba(251, 225, 157, 1) 0%, rgba(166, 131, 73, 1) 100%);
+	--header-bg: #5ADBFF;
+	--main-bg: linear-gradient(#092e41, #0a3642);
+	--footer-bg: linear-gradient(#a9b350, #9a601a);
 
 	--accent: #EF6F6C;
-	--warning: #ffde90;
-	--yuri-level: #FDDCDB;
+	--warning: #e9bb3d;
+	--warning-border: #885f0e;
+	--yuri-level: #D86262;
+	--green: #21A179;
+
+	--star: #db891d;
+	--star-gray: #8799a5;
+
+	--tags: #BD5755;
 
 	--sand-bg: url("/white-sand.png"); /* https://transparenttextures.com/　*/
 
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
+	--heading-color: #bddbe7;
+	--gray: #bfc3cd;
+	--black: #222939;
+	--text-color: #e5e9f0;
+	--box-bg: #122a38;
+
+	--box-border: 3px;
+	--border-radius: 8px;
 }
 
 *,
@@ -50,11 +61,12 @@ body {
 	background-size: 100%;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
+	color: var(--text-color);
 	display: grid;
 	min-height: 100dvh;
 	grid-template-rows: auto 1fr auto;
 	line-height: 1.7;
+	font-weight: 450;
 }
 
 main {
@@ -70,7 +82,7 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
+	color: var(--heading-color);
 	line-height: 1.2;
 	font-family: 'Nocturne', 'Palatino Linotype', Georgia, 'Noto Serif', 'Liberation Serif', serif;
 }
@@ -97,16 +109,18 @@ h5 {
 
 strong,
 b {
-	font-weight: 700;
+	font-weight: 800;
 }
 
 a {
 	color: var(--accent);
 	text-decoration: none;
+	font-weight: 600;
 }
 
 a:hover {
 	color: var(--accent);
+	filter: brightness(110%);
 }
 
 :is(a, button, summary, [tabindex]):focus-visible {
@@ -130,18 +144,18 @@ table {
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--border-radius);
 }
 
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
+	background-color: var(--black);
 	border-radius: 2px;
 }
 
 pre {
 	padding: 1.5em;
-	border-radius: 8px;
+	border-radius: var(--border-radius);
 }
 
 pre>code {
@@ -163,22 +177,4 @@ blockquote {
 	main {
 		padding: 1em;
 	}
-}
-
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-	white-space: nowrap;
 }
